@@ -1,0 +1,38 @@
+/* 
+ * Goodix GT9xx touchscreen driver
+ * 
+ * Copyright  (C)  2010 - 2014 Goodix. Ltd.
+ * 
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation; either version 2 of the License, or
+ * (at your option) any later version.
+ * 
+ * This program is distributed in the hope that it will be a reference 
+ * to you, when you are integrating the GOODiX's CTP IC into your system, 
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of 
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU 
+ * General Public License for more details.
+ * 
+ */
+
+ &i2c_1 { 
+        	status = "okay";
+		goodix_ts@14 {
+			compatible = "goodix,gt1x";
+			reg = <0x14>;
+			interrupt-parent = <&tlmm>;
+			interrupts = <67 0x02>;
+			
+		/* pins used by touchscreen */
+		pinctrl-names = "default","int-output-high","int-output-low","int-input";
+		pinctrl-0 = <&ts_int_default>;
+		pinctrl-1 = <&ts_int_output_high>;
+		pinctrl-2 = <&ts_int_output_low>;
+		pinctrl-3 = <&ts_int_input>;
+		goodix,rst-gpio = <&tlmm 66 0x01>;
+		goodix,irq-gpio = <&tlmm 67 0x02>;
+		vdd_ana-supply = <&pm660l_l6>;
+		vcc_i2c-supply = <&pm660_l11>;
+	};
+};
